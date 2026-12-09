@@ -1,0 +1,21 @@
+body {
+    background-color: #0D0F12;
+    background-image: url('../img/movil/fondo_movil.avif');
+    background-size: cover;   /* Para que no se repita el fondo */
+    background-attachment: fixed;
+    background-position: center;
+}
+
+/* ----------------MONITORES-------------------- */
+
+@media (min-width: 1440px) {
+
+    body {
+    background-color: #0D0F12;
+    background-image: url('../img/monitor/prueba.avif');
+    background-size: cover;  /* Para que no se repita el fondo */
+    background-attachment: fixed;
+    background-position: center;
+}
+
+}
