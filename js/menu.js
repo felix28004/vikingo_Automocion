@@ -1,42 +1,55 @@
 document.addEventListener("DOMContentLoaded", () => {
   const contenedorMenu = document.getElementById("menu-opciones");
-  if (!contenedorMenu) return;
+  const contenedorContenido = document.getElementById("contenido-seccion");
+  if (!contenedorMenu || !contenedorContenido) return;
 
   const opciones = [
-    { texto: "Servicios", destino: "#servicios" },
-    { texto: "Comparativa de precios", destino: "#comparativa" },
-    { texto: "Horarios y contacto", destino: "#contacto" }
+    { texto: "Servicios", archivo: "../html/servicios.html" },
+    { texto: "Comparativa de precios", archivo: "../html/comparativa.html" },
+    { texto: "Horarios y contacto", archivo: "../html/contacto.html" }
   ];
 
   const botones = [];
+  let peticionActual = 0;
 
-  function mostrarSeccion(selectorDestino) {
-    const secciones = document.querySelectorAll(".seccion-panel");
-    secciones.forEach((sec) => {
-      const coincide = `#${sec.id}` === selectorDestino;
-      sec.hidden = !coincide;
-      sec.classList.toggle("activa", coincide);
-    });
+  async function cargarArchivoHtml(ruta) {
+    const idPeticion = ++peticionActual;
+    contenedorContenido.classList.add("cargando");
+
+    try {
+      const respuesta = await fetch(ruta, { cache: "no-store" });
+      if (!respuesta.ok) {
+        throw new Error(`Error ${respuesta.status} al cargar ${ruta}`);
+      }
+      const html = await respuesta.text();
+
+      // Evita que una respuesta lenta pise otra pestaña pulsada después
+      if (idPeticion !== peticionActual) return;
+
+      contenedorContenido.innerHTML = html;
+    } catch (error) {
+      if (idPeticion !== peticionActual) return;
+      contenedorContenido.innerHTML =
+        "<p class=\"aviso-error\">No se ha podido cargar el contenido. Comprueba que el archivo exista y que estés viendo la web desde un servidor o Vercel.</p>";
+      console.error(error);
+    } finally {
+      if (idPeticion === peticionActual) {
+        contenedorContenido.classList.remove("cargando");
+      }
+    }
   }
 
-  function marcarActivo(indiceSeleccionado, desplazar = false) {
+  function seleccionarOpcion(indice) {
+    const opcion = opciones[indice];
+    if (!opcion) return;
+
     botones.forEach((btn, idx) => {
-      const esActivo = idx === indiceSeleccionado;
+      const esActivo = idx === indice;
       btn.classList.toggle("activo", esActivo);
       btn.setAttribute("aria-pressed", esActivo ? "true" : "false");
     });
 
-    const opcionActual = opciones[indiceSeleccionado];
-    if (!opcionActual) return;
-
-    mostrarSeccion(opcionActual.destino);
-
-    if (desplazar) {
-      const seccion = document.querySelector(opcionActual.destino);
-      if (seccion) {
-        seccion.scrollIntoView({ behavior: "smooth", block: "start" });
-      }
-    }
+    cargarArchivoHtml(opcion.archivo);
   }
 
   opciones.forEach((opcion, indice) => {
@@ -44,17 +57,16 @@ document.addEventListener("DOMContentLoaded", () => {
     boton.type = "button";
     boton.className = "menu-cuadrado";
     boton.textContent = opcion.texto;
-    boton.dataset.destino = opcion.destino;
     boton.setAttribute("aria-pressed", "false");
 
     boton.addEventListener("click", () => {
-      marcarActivo(indice, true);
+      seleccionarOpcion(indice);
     });
 
     contenedorMenu.appendChild(boton);
     botones.push(boton);
   });
 
-  // Predeterminado al cargar por primera vez: Servicios (índice 0), sin hacer scroll brusco
-  marcarActivo(0, false);
+  // Cargar "Servicios" al entrar por primera vez
+  seleccionarOpcion(0);
 });

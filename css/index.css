@@ -33,10 +33,9 @@ body {
   background-color: #ab0101;
   color: #ffffff;
   border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 7px;
-  font-size: 12px;
+  border-radius: 4px;
+  font-size: 14px;
   font-weight: 600;
-  cursor: pointer;
   transition: transform 0.22s ease, background-color 0.22s ease, opacity 0.22s ease;
 }
 
@@ -46,7 +45,7 @@ body {
 
 .menu-cuadrado.activo {
   transform: scale(0.92);
-  background-color: #767676;
+  background-color: #3b3b3b;
   border-color: #2f2f2f;
 }
 
@@ -69,5 +68,27 @@ body {
   width: 600px;
   max-width: 100%;
   margin: 0 auto;
+}
+
+.menu-principal {
+  gap: 20px;
+  max-width: 820px;
+}
+
+.menu-cuadrado {
+  min-height: 82px;
+  padding: 16px 20px;
+  font-size: 1.4rem;
+  cursor: pointer;
+}
+
+.menu-cuadrado:hover {
+  transform: scale(0.92);
+  background-color: #767676;
+  border-color: #2f2f2f;
+}
+
+.menu-cuadrado.activo:hover {
+  background-color: #3b3b3b;
 }
 }
