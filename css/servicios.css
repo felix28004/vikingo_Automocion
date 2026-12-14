@@ -3,3 +3,103 @@ body{
     text-align: center;
     font-size: 1.2rem;
 }
+
+.seccion-servicios {
+  width: 100%;
+  max-width: 760px;
+  margin: 24px auto 40px;
+  padding: 0 16px;
+}
+
+.aviso-modalidad {
+  background: rgba(24, 27, 32, 0.9);
+  border-left: 4px solid #ab0101;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin-bottom: 24px;
+}
+
+.etiqueta-aviso {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #f87171;
+  margin-bottom: 4px;
+}
+
+.aviso-modalidad p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #e5e7eb;
+}
+
+.titulo-seccion {
+  font-size: 20px;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 16px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.grid-servicios {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.tarjeta-servicio {
+  background: rgba(27, 20, 20, 0.974);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 16px;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.tarjeta-servicio:hover {
+  border-color: #ab0101;
+  transform: translateY(-2px);
+}
+
+.servicio-cabecera {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.servicio-cabecera h3 {
+  margin: 0;
+  font-size: 16px;
+  color: #ffffff;
+}
+
+.servicio-precio {
+  font-size: 14px;
+  font-weight: 700;
+  color: #ffffff;
+  background-color: #ab0101;
+  padding: 3px 9px;
+  border-radius: 5px;
+  white-space: nowrap;
+}
+
+.servicio-desc {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #9ca3af;
+}
+
+@media (max-width: 640px) {
+  .grid-servicios {
+    grid-template-columns: 1fr;
+  }
+}
