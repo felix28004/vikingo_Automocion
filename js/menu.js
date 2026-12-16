@@ -6,7 +6,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const opciones = [
     { texto: "Servicios", archivo: "../html/servicios.html" },
     { texto: "Comparativa de precios", archivo: "../html/comparativa.html" },
-    { texto: "Horarios y contacto", archivo: "../html/contacto.html" }
+    { texto: "Horarios y contacto", archivo: "../html/contacto.html" },
+    { texto: "ITV", archivo: "../html/itv.html" }
   ];
 
   const botones = [];
